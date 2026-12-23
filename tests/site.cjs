@@ -27,8 +27,18 @@ function audit(){
    if(r<4.5)fails.push([e.textContent.slice(0,22),r]);
   }
  }
- const t=document.getElementById('theme'),track=t.firstElementChild;
- if(ratio(getComputedStyle(t).borderTopColor,bg(t))<3||ratio(getComputedStyle(track).backgroundColor,bg(t))<3||ratio(getComputedStyle(track,':before').backgroundColor,bg(track))<3)fails.push('switch');
+ const t=document.getElementById('theme'),dark=t.getAttribute('aria-pressed')==='true';
+ const icons=[...t.querySelectorAll('svg')].filter(i=>i.getBoundingClientRect().width);
+ if(icons.length!==1||!icons[0].classList.contains(dark?'sun':'moon')||t.textContent.trim()||t.getAttribute('aria-label')!=='Dark mode')fails.push('icon');
+ if(ratio(getComputedStyle(t).borderTopColor,bg(t))<3||ratio(getComputedStyle(t).color,bg(t))<3)fails.push('switch');
+ const foot=document.querySelector('footer'),box=foot.getBoundingClientRect();
+ if(bg(foot)!==bg(document.body)||bg(document.documentElement)!==bg(document.body))fails.push('footer background');
+ const links=[...foot.querySelectorAll('a')].map(a=>a.getBoundingClientRect());
+ if(links.length!==3)fails.push('footer count');
+ links.forEach((r,i)=>{
+  if(r.left<0||r.right>innerWidth||r.bottom>box.bottom||r.top<box.top)fails.push('clipped footer');
+  if(i&&r.top<links[i-1].bottom-1&&r.left-links[i-1].right<16)fails.push('footer spacing');
+ });
  if(document.documentElement.scrollWidth>innerWidth)fails.push('width');
  if(document.querySelector('.brand').getBoundingClientRect().right>t.getBoundingClientRect().left)fails.push('overlap');
  return {min,fails};
@@ -53,7 +63,7 @@ async function run(engine,url){
  await p.reload();await mode(false);await p.tap('nav a[href="guide.html"]');await p.waitForURL(url+'guide.html');await mode(false);
  assert.deepEqual(await p.evaluate(()=>Object.keys(localStorage)),[key]);
  let min=100,total=0;
- for(const width of [1440,1024,768,576,575,390,320]){
+ for(const width of [1440,1024,768,760,576,575,390,350,320]){
   await p.setViewportSize({width,height:width===1440?900:width===390?844:800});
   for(const file of ['','guide.html']){
    await p.goto(url+file);

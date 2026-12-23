@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WebTabOS · Builder’s guide</title>
-<meta name="description" content="Turn an older tablet into a clock, puzzle corner or illustrated picture frame. Explore seven lightweight browser apps and learn to build your own.">
+<meta name="description" content="Turn an older tablet into a clock, puzzle corner or illustrated picture frame. Explore eight lightweight browser apps and learn to build your own.">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="site.css"><link rel="icon" href="sun.svg"></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><img src="sun.svg" width="32" height="32" alt="">WebTabOS</a>
-<button id="theme" type="button" aria-pressed="false" hidden>Dark mode<span aria-hidden="true"></span></button>
+<button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+<svg class="moon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+<svg class="sun" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+</button>
 <nav aria-label="Main"><a href="index.html#apps">Apps</a><a href="guide.html">Docs</a><a href="https://github.com/whemix/webtabos-community">GitHub</a></nav></header>
 <main id="main" class="wrap guide"><aside aria-label="Guide contents"><a href="#install">Install and run</a><a href="#edit">Edit an existing app</a><a href="#extend">Add an app</a><a href="#manifest">Manifest reference</a><a href="#compatibility">Compatibility and privacy</a><a href="#test">Test changes</a><a href="#host">Self-host</a><a href="#contribute">Contribute</a></aside>
 <article><p class="tag">WebTabOS / Documentation</p><h1>Builder’s guide</h1>
-<p>WebTabOS is a browser launcher for older tablets. Eight small apps share a home screen, a theme and a way back to Home. This is a standalone sample edition with original illustrations, puzzles and prompts. It has no runtime packages, account system, uploads, analytics or third-party requests. Code is MIT. Original docs, content and art are CC BY 4.0, attributed to WebTabOS contributors.</p>
+<p>WebTabOS is a browser launcher for older tablets. Eight small apps share a home screen, a theme and a way back to Home. This is a standalone sample edition with original illustrations, puzzles and prompts. The demo has no runtime packages, accounts, uploads, browser analytics or third-party requests. Code is MIT. Original docs, content and art are CC BY 4.0, attributed to WebTabOS contributors.</p>
 <h2 id="install">Install and run</h2>
 <p>Use a current development computer with Node.js 24, npm, and a Playwright-supported OS. Unpack the reviewed source and open a terminal in the folder containing package.json. The tablet only needs a browser.</p>
 <pre><code>npm ci --ignore-scripts
@@ -47,7 +50,7 @@ npm run serve</code></pre>
 <ul><li>schemaVersion must be the number 1. id must equal the unique folder name. Both id and category start with a lowercase ASCII letter and use lowercase letters, digits and single separating hyphens, maximum 36 characters.</li><li>name and description are nonblank plain strings up to 36 and 100 characters respectively. Avoid angle brackets and control characters.</li><li>version contains three dot-separated numeric groups, each one to six digits. entry must equal index.html.</li><li>icon is palette, book, star, clock, grid, trail or frame. requiresNetwork is a Boolean describing app needs after load. It never guarantees offline launching or grants network access.</li></ul>
 <h2 id="compatibility">Compatibility and privacy</h2>
 <p>Write ES5 for the browser. Use var, functions, textContent, addEventListener and bounded same-origin XMLHttpRequest. Avoid modules, arrow functions, promises, fetch, service workers and reliance on CSS Grid or fullscreen APIs. Prefer native links and buttons, 44-pixel touch targets, visible focus and text labels. Aim for 4.5 to 1 text contrast. Pause timers on pagehide, document visibility changes and webtabexit. Apps share one origin, so only include trusted code. A manifest is not a sandbox.</p>
-<p>The demo stores preferences and completed moves under webtabos.demo.v2.* keys. Browser storage can fail or be cleared, especially in private browsing. Do not store sensitive data. Clear the demo origin’s site data to remove saved progress. Use a separate hostname per installation and avoid parent-domain cookies. A host can still see ordinary HTTP request metadata.</p>
+<p>The demo stores preferences and completed moves under webtabos.demo.v2.* keys. Browser storage can fail or be cleared, especially in private browsing. Do not store sensitive data. Clear the demo origin’s site data to remove saved progress. Use a separate hostname per installation and avoid parent-domain cookies.</p><p>Only the hosted project website at webtabos.com uses Cloudflare Web Analytics to measure aggregate visits and page performance. This analytics service uses no cookies. The demo at demo.webtabos.com has no browser analytics, accounts or uploads. Hosting providers may log ordinary requests at the network edge on both sites.</p><p>The portable site uses a strict policy with no analytics script. The website host supplies the analytics script separately. Keep the demo on its own origin.</p>
 <h2 id="test">Test changes</h2>
 <pre><code>npx playwright install chromium webkit
 npm test</code></pre>
