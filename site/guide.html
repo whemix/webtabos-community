@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebTabOS · Builder’s guide</title>
+<meta name="description" content="Turn an older tablet into a clock, puzzle corner or illustrated picture frame. Explore seven lightweight browser apps and learn to build your own.">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="site.css"><link rel="icon" href="sun.svg"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html"><img src="sun.svg" width="32" height="32" alt="">WebTabOS</a>
+<button id="theme" type="button" aria-pressed="false" hidden>Dark mode<span aria-hidden="true"></span></button>
+<nav aria-label="Main"><a href="index.html#apps">Apps</a><a href="guide.html">Docs</a><a href="https://github.com/whemix/webtabos-community">GitHub</a></nav></header>
+<main id="main" class="wrap guide"><aside aria-label="Guide contents"><a href="#install">Install and run</a><a href="#edit">Edit an existing app</a><a href="#extend">Add an app</a><a href="#manifest">Manifest reference</a><a href="#compatibility">Compatibility and privacy</a><a href="#test">Test changes</a><a href="#host">Self-host</a><a href="#contribute">Contribute</a></aside>
+<article><p class="tag">WebTabOS / Documentation</p><h1>Builder’s guide</h1>
+<p>WebTabOS is a browser launcher for older tablets. Eight small apps share a home screen, a theme and a way back to Home. This is a standalone sample edition with original illustrations, puzzles and prompts. It has no runtime packages, account system, uploads, analytics or third-party requests. Code is MIT. Original docs, content and art are CC BY 4.0, attributed to WebTabOS contributors.</p>
+<h2 id="install">Install and run</h2>
+<p>Use a current development computer with Node.js 24, npm, and a Playwright-supported OS. Unpack the reviewed source and open a terminal in the folder containing package.json. The tablet only needs a browser.</p>
+<pre><code>npm ci --ignore-scripts
+npm run validate
+npm run build
+npm run serve</code></pre>
+<p>Open http://127.0.0.1:8080/ on the same computer. The local server only listens on loopback. Use Ctrl+C to stop it. Opening index.html directly can block the registry request. For tablet access use a separate HTTPS static host as described below. Expect local development to download packages. The running sample uses only its own origin.</p>
+<p>Try Settings, change dark mode and open Calendar. Open Coastlines while online, tap Picture frame and Play. Tap the picture for controls, then Exit frame for the uncropped view. An open puzzle or prepared slideshow and Home can work offline. Reconnect for another app, reload or a discarded tab. Puzzle days use UTC+8. Daily pause contains fourteen sample dates starting 22 December 2026. After the last day it labels the final card stale.</p>
+<p>The sample edition uses illustrated scenes only. Guide mock starts off and accepts three topic words. It returns fixed tips locally and clears the session on exit. Older systems such as iOS 9 are unsupported by their vendors. Use a supported device for sensitive tasks.</p>
+<h2 id="edit">Edit an existing app</h2>
+<p>Start with apps/pocket-palette. Read spec.md. Change the .sea background in style.css to #164754. Keep the visible Deep sea label, then rebuild. Open Pocket palette, cycle three times, reset and return Home. Check both themes. To change the words too, update index.html, app.js and the assertions in tests/ui.js together. Bump the app version in manifest.json when publishing a change.</p>
+<p>The launcher reads platform/index.html, platform/home.js and platform/style.css. Shared game logic is in platform/daily.js. Edit these source files, never generated dist files. If a build detects a modified dist, move that folder aside and inspect the differences before rebuilding.</p>
+<h2 id="extend">Add an app</h2>
+<p>Run this in the project root. Use a new ID each time. The generator refuses to overwrite an existing folder.</p>
+<pre><code>npm run new-app -- tide-notes &quot;Tide Notes&quot;
+npm run validate
+npm run build
+npm run serve</code></pre>
+<p>The command copies templates/starter-app into apps/tide-notes. The first build creates a working palette tile with the new name. Replace its example behaviour, description, spec IDs and tests. Keep manifest.json and spec.md alongside index.html, app.js and style.css. Include a native Home link with href=&quot;../../index.html&quot; and a closing &lt;/body&gt; so the build can insert its offline launcher. Use separate scripts and styles. Only those three runtime files are copied for a normal app. Extra assets need explicit build, server and safety checks.</p>
+<p>Open the launcher and tap Tide Notes, use Next colour and Home, and check the new entry in dist/registry.json. The build enumerates apps in sorted folder order, validates each manifest and generates the registry and embedded Home data. No central registration edit is needed. To remove the example, move its folder outside apps and rebuild.</p>
+<h2 id="manifest">Manifest reference</h2>
+<p>These nine fields are required. Extra keys are rejected. The source of truth is platform/schema.js. A valid replacement example follows.</p>
+<pre><code>{
+  &quot;schemaVersion&quot;: 1,
+  &quot;id&quot;: &quot;tide-notes&quot;,
+  &quot;name&quot;: &quot;Tide Notes&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;description&quot;: &quot;Explore a trio of coastal colours.&quot;,
+  &quot;entry&quot;: &quot;index.html&quot;,
+  &quot;icon&quot;: &quot;palette&quot;,
+  &quot;category&quot;: &quot;sample&quot;,
+  &quot;requiresNetwork&quot;: false
+}</code></pre>
+<ul><li>schemaVersion must be the number 1. id must equal the unique folder name. Both id and category start with a lowercase ASCII letter and use lowercase letters, digits and single separating hyphens, maximum 36 characters.</li><li>name and description are nonblank plain strings up to 36 and 100 characters respectively. Avoid angle brackets and control characters.</li><li>version contains three dot-separated numeric groups, each one to six digits. entry must equal index.html.</li><li>icon is palette, book, star, clock, grid, trail or frame. requiresNetwork is a Boolean describing app needs after load. It never guarantees offline launching or grants network access.</li></ul>
+<h2 id="compatibility">Compatibility and privacy</h2>
+<p>Write ES5 for the browser. Use var, functions, textContent, addEventListener and bounded same-origin XMLHttpRequest. Avoid modules, arrow functions, promises, fetch, service workers and reliance on CSS Grid or fullscreen APIs. Prefer native links and buttons, 44-pixel touch targets, visible focus and text labels. Aim for 4.5 to 1 text contrast. Pause timers on pagehide, document visibility changes and webtabexit. Apps share one origin, so only include trusted code. A manifest is not a sandbox.</p>
+<p>The demo stores preferences and completed moves under webtabos.demo.v2.* keys. Browser storage can fail or be cleared, especially in private browsing. Do not store sensitive data. Clear the demo origin’s site data to remove saved progress. Use a separate hostname per installation and avoid parent-domain cookies. A host can still see ordinary HTTP request metadata.</p>
+<h2 id="test">Test changes</h2>
+<pre><code>npx playwright install chromium webkit
+npm test</code></pre>
+<p>On Linux, install Playwright’s documented system libraries if missing. The suite builds the site, checks emitted ES5 with Acorn, rejects malformed manifests and exercises desktop Chromium and WebKit. Add behavioural tests for new apps, including malformed saves and offline errors. Check small screens, rotation, zoom, keyboard, screen reader labels, both themes and offline Home. Inspect the network for unwanted requests. Verify on the actual target tablet before claiming compatibility. Use supported devices for sensitive tasks and never bypass certificate warnings.</p>
+<h2 id="host">Self-host</h2>
+<p>Use npm run build for the self-hosted edition (webtabos.community.v2.* storage) or npm run build:demo for the isolated demo. The last build replaces dist. Use a separate origin for each edition. Publish only the contents of dist at the root of a dedicated HTTPS origin. Keep index.html, registry.json, apps, scenes and data in their generated locations. Serve scripts, styles, JSON SVG and plain text with correct MIME types. Preserve explicit app index paths. Disable fallback rewrites that turn missing JSON into HTML. Apply dist/_headers with a compatible static host or copy its rules into server configuration. Confirm response headers on real files. Never serve the source tree, node_modules or the development server to the internet.</p>
+<p>Switch the complete build atomically and keep the previous static bundle. Check Home, a nested app, JSON, picture playback and a missing path. Roll back by restoring all previous files together on the same origin. Preserve existing save keys. For fresh sample cards run npm run sample, inspect sample-candidate.json and only on a later issue date rotate data/sample/daily.json to previous.json and replace daily.json with the candidate. Rebuild and retest. No schedule runs by default.</p>
+<h2 id="contribute">Contribute</h2>
+<p>Open an issue describing the device, browser, expected result and reproduction steps. Fork the community repository, make a focused branch and update the app spec, implementation and tests together. Submit a pull request with test results, content provenance and screenshots using sample data. Exclude credentials, personal data, generated dist, dependencies and deployment settings. Report security issues through the repository’s approved private reporting channel once available. Avoid posting sensitive details in an issue.</p></article></main><footer class="wrap"><a href="index.html">← Project home</a><a href="#top">Back to top</a><a href="credits.txt">Licences</a></footer></body></html>

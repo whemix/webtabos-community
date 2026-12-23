@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "local-guide",
+  "name": "Guide mock",
+  "version": "0.1.0",
+  "description": "Try local tips with fixed replies. Off by default.",
+  "entry": "index.html",
+  "icon": "book",
+  "category": "sample",
+  "requiresNetwork": false
+}

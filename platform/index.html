@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebTabOS · Home</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><button id="settings" aria-controls="panel" aria-expanded="false">Settings</button>
+<img src="sun.svg" width="38" height="38" alt=""> WebTabOS</header>
+<a id="welcome"><span id="time"></span><span id="date"></span><span id="open-clock">Open Calendar <span aria-hidden="true">›</span></span></a>
+<section id="panel" class="off">
+<h1>Settings</h1><label><input id="night" type="checkbox"> Dark mode for Home and apps</label>
+<h2>Show on Home</h2><div id="choices"></div>
+<button id="reset">Restore defaults</button> <button id="done">Done</button></section>
+<p id="connection" role="status"></p>
+<p id="notice" role="status"></p>
+<section id="home"><h1>Your apps</h1><div id="tiles"></div></section>
+<p id="state" role="status">Loading apps… If this persists, reload Home.</p>
+<button class="off" id="retry">Try again</button>
+<footer>Sample edition · Illustrated scenes only. Progress stays in this browser where supported.<br>WebTabOS · <span id="release">@BUILD@</span><br>© 2026 WebTabOS contributors · Code MIT · Original content and art CC BY 4.0 · <a href="credits.txt">Licences</a></footer>
+</main><script src="schema.js"></script><script src="home.js"></script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Sudoku · WebTabOS</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="style.css"></head>
+<body class="game"><main><header><a href="../../index.html">← Home</a><h1>Mini Sudoku</h1></header>
+<p class="day" id="day"></p>
+<div class="play"><table id="board" class="board" aria-label="Mini Sudoku"></table></div><div class="side"><p>Use 1 to 6 once in each row, column and 2 by 3 box. Tap an empty square, then a number.</p>
+<div id="numbers"></div><button id="erase" class="light">Erase</button> <button id="check">Check</button><p id="message" role="status"></p><button id="reset" class="light">Start over</button>
+<div id="confirm" class="off"><p>Clear today’s progress?</p><button id="cancel">Keep playing</button> <button id="restart" class="light">Clear</button></div></div>
+<p id="storage" role="status"></p></main>
+<script src="../../daily.js"></script><script src="app.js"></script></body></html>

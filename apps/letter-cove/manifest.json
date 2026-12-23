@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "letter-cove",
+  "name": "Letter Cove",
+  "version": "1.0.0",
+  "description": "Use the clue to pick five of seven letters.",
+  "entry": "index.html",
+  "icon": "book",
+  "category": "puzzle",
+  "requiresNetwork": false
+}

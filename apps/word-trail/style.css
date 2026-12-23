@@ -1,0 +1,12 @@
+body {background:#eff3df;color:#243d23}
+#board {background:#c7dbad;padding:5px;border-radius:15px}
+#board button {background:#fffef2;color:#243d23;font-weight:bold;opacity:1}
+#board .found {background:#276141;color:white;-webkit-text-fill-color:white;text-decoration:underline}
+#board .chosen {background:#ffd25b;color:#302610}
+#words {list-style:none;padding:0;letter-spacing:2px;font-weight:bold}
+#words li {padding:8px 14px;margin-bottom:5px;background:white;border-radius:10px}
+@media(max-width:850px){#board button{width:49px;height:51px}}
+.night #board {background:#698d79}
+.night #board button,.night #words li {background:#1c3931;color:#f4ffdd}
+.night #board .found {background:#bce5bc;color:#173923;-webkit-text-fill-color:#173923}
+.night #board .chosen {background:#ffd25b;color:#302610;-webkit-text-fill-color:#302610}

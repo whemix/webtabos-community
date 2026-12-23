@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letter Cove · WebTabOS</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="style.css"></head>
+<body class="game"><main><header><a href="../../index.html">← Home</a><h1>Letter Cove</h1></header>
+<p class="day" id="day"></p>
+<div class="panel"><p>Pick five letters to answer the clue. You have four tries.</p>
+<h2 id="clue"></h2><div id="guess" aria-live="polite"></div>
+<div id="rack"></div>
+<button id="undo" class="light">Undo</button> <button id="submit">Try answer</button></div>
+<p>Anchored = right place. Adrift = right letter, wrong place.</p>
+<ol id="history"></ol><p id="message" role="status"></p><button id="reset" class="light">Start over</button>
+<div id="confirm" class="off"><p>Clear today’s progress?</p><button id="cancel">Keep playing</button> <button id="restart" class="light">Clear</button></div>
+<p id="storage" role="status"></p></main>
+<script src="../../daily.js"></script><script src="app.js"></script></body></html>

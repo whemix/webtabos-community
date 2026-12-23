@@ -1,0 +1,14 @@
+body {background:#e1f0ed;text-align:center}
+header {text-align:left}
+.game .panel {background:#fff9eb}
+#clue {font-size:26px}
+#guess {font-size:36px;color:#174361;letter-spacing:5px;font-weight:bold}
+#rack {margin:18px 0}
+#rack button {border-radius:50%;width:66px;height:66px;padding:0;font-size:27px;background:#16546a}
+button:disabled,#rack button:disabled {background:#dadcd5;color:#505656}
+#history {max-width:440px;text-align:left;margin:auto}
+@media(max-width:640px){#rack button{width:48px;height:48px}}
+.night #guess {color:#bce9ff}
+.night #rack button {color:white}
+.night #rack button:disabled {color:#394442}
+.night #rack button {box-shadow:inset 0 0 0 2px #94c9da}

@@ -1,0 +1,7 @@
+# Security and privacy
+
+Host each edition at the root of its own HTTPS origin. Do not share sign-in cookies or store confidential material there. This is a public static app with no authentication boundary. The sample demo uses only generated scenes and fixed local tips. It has no file picker, upload target, external model or analytics. Web hosts can still see ordinary requests, and the device keyboard or browser may retain information. Use only the example commands. Settings and game progress can be viewed or changed by others with the same browser profile. Clearing site data removes them.
+
+Every app runs with the origin’s privileges. A compromised app, hosting account or build dependency can read browser storage or mislead users. A storage prefix is not a security boundary. Review every asset, dependency change, manifest and script. Keep the lockfile, ignore dependency installation scripts, reject untrusted content and avoid third-party scripts. Serve the supplied security headers and preserve strict MIME types, 404s and HTTPS. Check the live responses because some hosts ignore _headers. Never expose a development server or deploy source as a website. Replace the entire build on rollback. Recheck cached data and storage compatibility.
+
+Older operating systems lack security updates. Use a supported device for sensitive tasks. Stop on certificate warnings. Use private vulnerability reporting on GitHub if enabled, or request a private contact channel without disclosing the issue. Never attach private data or credentials.

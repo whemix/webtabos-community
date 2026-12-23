@@ -1,0 +1,6 @@
+# Coastlines · FR-10 sample only
+FRAME-01 Display one locally generated 960×540 SVG (under 12 KiB, no metadata or external references) at a time, with title, meaningful alternative text, position and manual controls. Previous and Next wrap. Play advances every eight seconds, with pause, visibility, offline and exit handling. Stop and offer retry on errors. No file picker, personal photos, persistent images or external URLs.
+Verify tests/content.js and tests/content-ui.js and README.md.
+
+- FRAME-02 After online load, all three scenes work in either direction and on the eight-second timer without requests, including unseen art. Bundle only the trusted generated vectors, capped at 8 KiB combined. Render one visible illustration. A missing vector may use the existing same-origin image. On failure pause, leave frame mode and offer Retry, other scenes and Home. No offline cold start or persistent cache.
+- FRAME-03 Picture frame fills Safari's visible area with a centred crop. Keep playback under user control. After four seconds hide controls. A tap or keyboard action reveals them. Exit frame or Escape restores the uncropped view. Home stops timers. Backgrounding pauses play. Verify tests/content-ui.js and README.md.

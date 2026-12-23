@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "word-trail",
+  "name": "Word Trail",
+  "version": "1.0.0",
+  "description": "Find three words by tapping their ends.",
+  "entry": "index.html",
+  "icon": "trail",
+  "category": "puzzle",
+  "requiresNetwork": false
+}

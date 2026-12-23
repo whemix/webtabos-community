@@ -1,0 +1,12 @@
+.game main {max-width:800px}
+section,#result {margin:18px 0;padding:18px 24px;border-radius:20px}
+section {background:#fffdf6}
+.night section {background:#1b4042}
+h2 {font:32px/1.15 Georgia,serif;margin:12px 0}
+#result {background:#d7e9df;color:#143b36;border-left:8px solid #317460}
+.night #result {background:#23474a;color:#fff8eb;border-color:#87d6ba}
+#remaining {font-size:17px;font-weight:bold}
+#remaining:empty {display:none}
+#topic {width:42%;height:52px;min-width:135px;border:2px solid #44716a;border-radius:10px;padding:8px;font:inherit;background:white;color:#143b36}
+.night #topic {border-color:#9adccb;background:#122e30;color:white}
+@media(max-width:580px){section,#result{padding:12px}.game h1{font-size:23px}#topic{width:95%}}

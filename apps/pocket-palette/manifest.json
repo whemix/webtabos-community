@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "pocket-palette",
+  "name": "Pocket palette",
+  "version": "0.1.0",
+  "description": "Explore a trio of coastal colours.",
+  "entry": "index.html",
+  "icon": "palette",
+  "category": "sample",
+  "requiresNetwork": false
+}

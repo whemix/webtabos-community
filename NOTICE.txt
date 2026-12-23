@@ -1,0 +1,25 @@
+WebTabOS 2.0.0
+Copyright (c) 2026 WebTabOS contributors
+Source: https://github.com/whemix/webtabos-community
+Project: https://webtabos.com
+
+Original software is licensed under the MIT License (SPDX MIT). This includes
+program logic, tests, build tools, CSS, HTML structure and code examples.
+Keep the copyright and permission notices with copies or substantial portions.
+
+Original documentation, prose, guides, UI copy, puzzle clues and collections,
+daily prompts, illustrated scenes, SVG art and other original creative assets
+are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+This applies to the creative material even when embedded in code or generated
+files. For example, the scene generator code is MIT and its artwork is CC BY 4.0.
+The separate content licence controls these works rather than the general
+reference to associated documentation in the MIT text.
+
+Suggested credit: “WebTabOS by WebTabOS contributors, https://webtabos.com,
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/”. Retain applicable
+notices, identify changes and keep any prior change indications. Do not imply
+endorsement. No additional rights are claimed over facts, ideas, game rules,
+public-domain material or other elements outside copyright. No trademark
+permission is granted. Third-party software and legal texts retain their own
+terms. Neither project licence covers third-party materials or user data.

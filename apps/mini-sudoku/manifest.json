@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "mini-sudoku",
+  "name": "Mini Sudoku",
+  "version": "1.0.0",
+  "description": "Fill six rows with the numbers 1 to 6.",
+  "entry": "index.html",
+  "icon": "grid",
+  "category": "puzzle",
+  "requiresNetwork": false
+}

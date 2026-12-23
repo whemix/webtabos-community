@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide mock</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="style.css"></head>
+<body class="game"><main><header><a href="../../index.html">← Home</a><h1>Guide mock</h1></header>
+<section><p class="day">LOCAL ASSISTANT DEMO</p>
+<h2>What would you like to try?</h2>
+<p>Fixed tips only. No AI service. The app doesn’t send or save your text. Use the sample words only.</p>
+<button id="enable">Enable for this visit</button>
+<div id="tools" class="off">
+<p id="hint">Tap a topic or type its name. No personal details.</p>
+<button class="light" data-topic="calendar">Calendar</button>
+<button class="light" data-topic="puzzles">Puzzles</button>
+<button class="light" data-topic="photos">Photos</button>
+<div><label for="topic">Topic</label>
+<input id="topic" type="text" maxlength="16" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="hint" disabled>
+<button id="ask">Show tip</button></div>
+<button id="cancel" class="off">Cancel</button>
+<button id="stop" class="light">Reset and turn off</button>
+</div></section>
+<div id="result" role="status" aria-live="polite" aria-atomic="true"><p id="reply">Off. Enable to try five tips.</p><p id="remaining"></p></div>
+</main><script src="app.js"></script></body></html>

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "daily-card",
+  "name": "Daily pause",
+  "version": "1.1.0",
+  "description": "A small observation to try today.",
+  "entry": "index.html",
+  "icon": "star",
+  "category": "sample",
+  "requiresNetwork": false
+}

@@ -1,0 +1,17 @@
+body {text-align:center}
+header {text-align:left}
+.dial {padding:18px 0 28px;border-radius:24px}
+table {width:100%;table-layout:fixed}
+th {font-size:16px;color:#40635e}
+td {padding:5px}
+.today {border-radius:12px;background:#f8c66a;font-weight:bold;text-decoration:underline}
+h2 {margin-top:0}
+.night th {color:#b9deda}
+.night .today {color:#183b45}
+#display-title {margin:18px 0 0;font-size:23px}
+.game #scope {font-size:17px;margin:4px 0 10px}
+@media(max-height:800px){.dial {padding:8px 0}.game .panel {padding:12px}td {padding:2px}#display-title {margin-top:10px}}
+#colours button {border:1px solid currentColor;min-width:110px}
+#colours button[aria-pressed=true] {box-shadow:inset 0 0 0 2px currentColor;font-weight:bold;text-decoration:underline}
+#colour-note:empty,#storage:empty {display:none}
+@media(max-width:580px){#colours button {width:43%;padding:10px 4px}.game .panel {padding:10px}td,th {padding:4px 1px}}

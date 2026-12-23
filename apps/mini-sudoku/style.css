@@ -1,0 +1,17 @@
+body {background:#eef1fb;color:#1b3357}
+#board {background:#263f67;border:3px solid #263f67;border-radius:12px}
+#board td:nth-child(3) {padding-right:7px}
+#board tr:nth-child(2) td,#board tr:nth-child(4) td {padding-bottom:7px}
+#board .given {background:#d2dcf2;color:#1b3357;opacity:1;font-weight:bold;-webkit-text-fill-color:#1b3357}
+#board .open {background:white;color:#134e8d}
+#board .chosen {background:#ffd782}
+#board .error {color:#a52d22;text-decoration:underline;-webkit-text-fill-color:#a52d22}
+#numbers button {width:29%;padding:10px 0;background:#27497d;font-size:24px}
+@media(max-width:850px){#board button{width:49px;height:51px}}
+.night #board {background:#7794ae;border-color:#7794ae}
+.night #board .given {background:#263b53;color:#fff;-webkit-text-fill-color:white}
+.night #board .open {background:#13273b;color:#abdfff}
+.night #board .chosen {background:#ffd782;color:#182839;-webkit-text-fill-color:#182839}
+.night #board .error {color:#ffb6ac;-webkit-text-fill-color:#ffb6ac}
+#board .chosen.error {color:#762418;-webkit-text-fill-color:#762418}
+.night #numbers button {background:#bad7fa;color:#142e47}

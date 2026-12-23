@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendar · WebTabOS</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="style.css"></head>
+<body class="game"><main><header><a href="../../index.html">← Home</a><h1>Calendar</h1></header>
+<p class="day" id="day"></p>
+<div class="dial" id="clock-face"><div id="time"></div><div id="date"></div></div>
+<section aria-labelledby="display-title"><h2 id="display-title">Display settings</h2>
+<p id="scope">Home and Calendar share these settings.</p>
+<button id="format" aria-describedby="scope"></button> <button id="reset" class="light">Reset to 24 hours</button>
+<div id="colours" role="group" aria-label="Time and date colour">
+<button data-tone="auto">Auto</button>
+<button data-tone="ocean">Ocean</button>
+<button data-tone="sage">Sage</button>
+<button data-tone="berry">Berry</button>
+</div>
+<p id="colour-note" role="status"></p>
+<p id="storage" role="status"></p>
+</section>
+<div class="panel"><h2 id="month"></h2><table aria-labelledby="month"><thead><tr><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr></thead><tbody id="calendar"></tbody></table></div>
+</main><script src="../../daily.js"></script><script src="app.js"></script></body></html>

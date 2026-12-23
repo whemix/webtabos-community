@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+private/
+*.local.*
+*.pem
+
+.stage-*/
+.webtabos-build
+
+sample-candidate.json*
+site-rehearsal/
