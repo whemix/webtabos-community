@@ -18,6 +18,7 @@ const prompts = [
 ];
 function generate(first) {
   const cards = Array.from({length:14},(_,i)=>{
+    if(first+i>=data.number('2027-01-05'))return data.local(first+i);
     const [title,prompt,extra]=prompts[(first+i)%prompts.length];
     return {date:data.date(first+i),title,prompt,extra};
   });

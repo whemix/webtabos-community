@@ -1,4 +1,4 @@
-WebTabOS 2.0.0
+WebTabOS 2.0.1
 Copyright (c) 2026 WebTabOS contributors
 Source: https://github.com/whemix/webtabos-community
 Project: https://webtabos.com

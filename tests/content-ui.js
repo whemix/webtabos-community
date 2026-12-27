@@ -81,7 +81,7 @@ async function run(engine,url){
       await retry();await status('Today');
     }
     await p.clock.fastForward(17*3600000);await wait('#date',C.date(today+1));
-    await p.clock.fastForward(15*86400000);await status('Stale');await wait('#date',C.date(today+13));
+    await p.clock.fastForward(15*86400000);await status('Local rotation');await wait('#date',C.date(today+16));
     await home();
     await p.route('**/apps/sample-frame/index.html',async r=>{
       const html=require('fs').readFileSync('dist/apps/sample-frame/index.html','utf8');

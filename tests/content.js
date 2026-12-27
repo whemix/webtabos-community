@@ -9,8 +9,8 @@ assert.equal(next(Date.UTC(2026,11,21,16,5)),Date.UTC(2026,11,22,16,5));
 assert.equal(C.date(C.number('2028-02-29')),'2028-02-29');
 assert.equal(C.pick(d,first-1),null);
 assert.equal(C.pick(d,first+13).stale,false);
-assert.equal(C.pick(d,first+14).stale,true);
-assert.equal(C.pick(d,first+14).card.date,d.cards[13].date);
+assert.equal(C.pick(d,first+14).local,true);
+assert.equal(C.pick(d,first+14).card.date,C.date(first+14));
 for(const bad of ['',raw.repeat(5),'{',raw.replace('{','{"schemaVersion":2,'),raw.replace('UTC+8','UTC'),raw.replace('2026-12-22','2026-02-29')])
   assert.throws(()=>C.parse(bad,first));
 assert.throws(()=>C.parse(raw,first-1));
@@ -38,3 +38,11 @@ fixture(async()=>{
   assert.equal(fs.readFileSync('dist/data/daily.json','utf8'),last);
   console.log('PASS DATA-01/02 strict schema, rollover, expiry, generation and retained build');
 });
+
+for(let i=0;i<14;i++)assert.deepEqual(C.pick(d,first+i).card,d.cards[i]);
+assert.equal(new Set(Array.from({length:21},(_,i)=>C.pick(d,first+14+i).card.title)).size,21);
+for(const day of ['2027-01-05','2027-12-31','2028-01-01','2028-02-28','2028-02-29','2028-03-01']){
+ const n=C.number(day),card=C.pick(d,n).card;
+ assert.equal(card.date,day);assert.deepEqual(card,JSON.parse(generate(n)).cards[0]);
+ assert.notEqual(card.title,C.pick(d,n-1).card.title);
+}

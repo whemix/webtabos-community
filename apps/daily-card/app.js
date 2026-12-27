@@ -17,8 +17,8 @@
             return;
         }
         if (!selection) { text('status', 'No card available. Check the date and retry.'); return; }
-        var label = selection.stale ? 'Stale sample' : 'Today';
-        if (problem) { label = problem + ' · ' + (latest ? 'Last good card' : 'Bundled sample') + (selection.stale ? ' · Stale' : ''); }
+        var label = selection.local ? 'Today · Local rotation' : 'Today';
+        if (problem) { label = problem + ' · ' + (selection.local ? 'Local rotation' : latest ? 'Last good card' : 'Bundled sample') + (selection.stale ? ' · Stale' : ''); }
         text('status', label);
         text('date', selection.card.date + ' · UTC+8');
         text('headline', selection.card.title);

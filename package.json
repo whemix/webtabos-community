@@ -4,7 +4,7 @@
     "playwright": "1.61.1"
   },
   "name": "webtabos",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "scripts": {
     "build": "node scripts/build.js",
     "test": "npm run build && node tests/framework.js && node tests/daily.js && node tests/content.js && node tests/rehearse.js && node tests/guide.js && node tests/content-ui.js && node tests/focus.js && node tests/theme.js && node tests/calendar.js && node tests/colour.js && node tests/offline-home.js && node tests/ui.js && node tests/hub.js && node tests/site.cjs",
