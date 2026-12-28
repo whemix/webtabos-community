@@ -1,4 +1,6 @@
-# WebTabOS 2.0 · Community edition
+# WebTabOS 2.0.1 · Community edition
+
+[Project website](https://webtabos.com/) · [Try the public demo](https://demo.webtabos.com/)
 
 A browser home screen with eight tiles. Use Calendar, Daily pause, Letter Cove, Mini Sudoku, Pocket palette, Word Trail, Coastlines and Guide mock. This edition has original samples only. No personal photo picker, account, upload, model, telemetry or live feed. Guide mock starts off and offers fixed tips when enabled. Code is [MIT](LICENSE). Original docs, content and art are [CC BY 4.0](LICENSE-CC-BY-4.0.txt) by WebTabOS contributors. Read the [scope and credit](NOTICE.txt) and [dependency notices](THIRD-PARTY.md). See [provenance](PROVENANCE.md).
 
@@ -10,7 +12,7 @@ Use Node 24 and npm in the unpacked source root.
     npm run build
     npm run serve
 
-Open http://127.0.0.1:8080/ and stop with Ctrl+C. Serve site/ separately for the project homepage. Read the [builder guide](site/guide.html) for editing, manifest fields, offline limits, contribution and hosting. No need to run a job. Daily cards are dated samples with an explicit stale fallback. Preferences and game progress can disappear if browser data is cleared. Keep the tab open for offline play. Reconnect to launch apps. Stop on certificate warnings. Legacy hardware and assistive technology require device testing.
+Open http://127.0.0.1:8080/ and stop with Ctrl+C. Serve site/ separately for the project homepage. Read the [builder guide](site/guide.html) for editing, manifest fields, offline limits, contribution and hosting. No scheduled job is needed. Daily pause starts with fourteen dated sample cards, then rotates through 21 original prompts based on the date in UTC+8; it keeps working beyond 4 January 2027 without a feed or rebuild. Preferences and game progress can disappear if browser data is cleared. Keep the tab open for offline play. Reconnect to launch apps. Stop on certificate warnings. Legacy hardware and assistive technology require device testing.
 
 ## Extend and test
 Edit apps/pocket-palette/style.css or run the following to add a tile without editing the launcher.
@@ -23,7 +25,7 @@ Edit apps/pocket-palette/style.css or run the following to add a tile without ed
 Use a fresh ID and keep the folder and manifest ID identical. Update the app spec, code, art provenance and tests together. Use ES5, local assets, plain text and accessible controls. Review every contribution because all scripts share an origin. Never add secrets or personal data. Tests run in isolated browser profiles and temporary build folders.
 
 ## Self-host
-Run npm run build for standalone use or npm run build:demo for the sample demo. Each replaces dist. Use distinct trusted HTTPS origins with the matching _headers rules. Deploy only dist contents, retain the previous build and roll back atomically. Run node tests/demo.cjs after building the demo. The project website is a separate static tree in site/. Verify the repository and demo destinations before publishing it.
+Run npm run build for standalone use or npm run build:demo for the sample demo. Each replaces dist. Use distinct trusted HTTPS origins with the matching _headers rules. Deploy only dist contents, retain the previous build and roll back atomically. Run node tests/demo.cjs after building the demo. The project website is a separate static tree in site/. Each self-hosted copy uses its own origin and browser storage. The sample edition does not depend on a managed feed or private deployment; future live integrations will require their own configuration. Verify the repository and demo destinations before publishing it.
 
 ## Contribute
 See [security and privacy](SECURITY.md) and the contributor section of the builder guide. Include focused tests and provenance with every change. By submitting original contributions, confirm you have permission to provide them under the applicable terms in NOTICE.txt. For isolated demo testing, use a fresh unmodified checkout, run npm run build:demo, then node tests/demo.cjs. The demo test expects exactly eight tiles.
