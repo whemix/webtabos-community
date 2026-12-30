@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WebTabOS · Builder’s guide</title>
-<meta name="description" content="Turn an older tablet into a clock, puzzle corner or illustrated picture frame. Explore eight lightweight browser apps and learn to build your own.">
+<meta name="description" content="Turn an older tablet into a clock, puzzle corner or illustrated picture frame. Explore nine lightweight browser apps and learn to build your own.">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="site.css"><link rel="icon" href="sun.svg"></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
@@ -12,8 +12,9 @@
 </button>
 <nav aria-label="Main"><a href="index.html#apps">Apps</a><a href="guide.html">Docs</a><a href="https://github.com/whemix/webtabos-community">GitHub</a></nav></header>
 <main id="main" class="wrap guide"><aside aria-label="Guide contents"><a href="#install">Install and run</a><a href="#edit">Edit an existing app</a><a href="#extend">Add an app</a><a href="#manifest">Manifest reference</a><a href="#compatibility">Compatibility and privacy</a><a href="#test">Test changes</a><a href="#host">Self-host</a><a href="#contribute">Contribute</a></aside>
-<article><p class="tag">WebTabOS / Community v2.0.1</p><h1>Builder’s guide</h1>
-<p>WebTabOS is a browser launcher for older tablets. Eight small apps share a home screen, a theme and a way back to Home. This is a standalone sample edition with original illustrations, puzzles and prompts. The demo has no runtime packages, accounts, uploads, browser analytics or third-party requests. Code is MIT. Original docs, content and art are CC BY 4.0, attributed to WebTabOS contributors.</p>
+<article><p class="tag">WebTabOS / Community v2.2.0</p><h1>Builder’s guide</h1>
+<p>WebTabOS is a browser launcher for older tablets. Nine small apps share a home screen, a theme and a way back to Home. This is a standalone sample edition with original illustrations, puzzles and prompts. The demo has no runtime packages, accounts, uploads, browser analytics or third-party requests. Code is MIT. Original docs, content and art are CC BY 4.0, attributed to WebTabOS contributors.</p>
+<h2>Weather with sample data</h2><p>Open Weather, choose Manage cities and search for a city. Add, replace or reorder up to ten places, then save. Try NYC or Sao Paulo. Copy the backup text before clearing site data. Your list stays in this browser.</p><p>The three days are fictional examples. City names and locations come from GeoNames (CC BY 4.0). See the credits for changes and attribution. Publish the entire geo directory with your build. Search loads small same-origin files on demand, so a new lookup may need a connection. No forecast service or location permission is required.</p>
 <h2 id="install">Install and run</h2>
 <p>Use a current development computer with Node.js 24, npm, and a Playwright-supported OS. Unpack the reviewed source and open a terminal in the folder containing package.json. The tablet only needs a browser.</p>
 <pre><code>npm ci --ignore-scripts

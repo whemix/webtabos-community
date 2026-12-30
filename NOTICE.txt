@@ -1,4 +1,4 @@
-WebTabOS 2.0.1
+WebTabOS 2.2.0
 Copyright (c) 2026 WebTabOS contributors
 Source: https://github.com/whemix/webtabos-community
 Project: https://webtabos.com
@@ -23,3 +23,8 @@ endorsement. No additional rights are claimed over facts, ideas, game rules,
 public-domain material or other elements outside copyright. No trademark
 permission is granted. Third-party software and legal texts retain their own
 terms. Neither project licence covers third-party materials or user data.
+
+Geography © GeoNames contributors https://www.geonames.org/
+Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adapted cities5000 and administrative regions with selected aliases and
+search indexes. Weather examples are fictional. No endorsement implied.

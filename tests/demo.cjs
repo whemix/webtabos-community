@@ -11,7 +11,7 @@ async function run(engine,url){
   await p.setViewportSize({width,height});
   const fit=async name=>{if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))errors.push([width,name]);};
   await p.goto(url);await p.waitForSelector('.tile');await fit('Home');
-  assert.equal(await p.locator('.tile').count(),8);
+  assert.equal(await p.locator('.tile').count(),9);
   await p.tap('#settings');await p.setChecked('#night',width>=800);await p.setChecked('#night',width<800);await p.tap('#done');
   await p.reload();await p.waitForSelector('.tile');
   assert.equal(await p.locator('body.night').count(),Number(width<800));

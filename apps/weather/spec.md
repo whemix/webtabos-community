@@ -1,0 +1,1 @@
+Weather is an offline-friendly fictional forecast. Keep one to ten local city IDs. Search only bundled GeoNames shards on demand, never send a query or contact an external provider. Preserve unreadable settings. Label every example and retain attribution.

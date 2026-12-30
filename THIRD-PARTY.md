@@ -10,3 +10,7 @@ The websites ship no third-party JavaScript, fonts, photos, model, analytics or 
 | fsevents | 2.3.2 | MIT | Optional macOS support |
 
 Use the exact package sources and integrity values in package-lock.json. Retain upstream copyright, licence and notice files if redistributing any dependency. Playwright browser builds, Node.js, npm and OS components are separate downloads subject to their own notices. Creative Commons provides the CC BY 4.0 legal text. Its inclusion does not imply endorsement.
+
+## City catalogue
+
+[GeoNames](https://www.geonames.org/) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 2026-12-29 snapshot uses cities5000.zip and admin1CodesASCII.txt from the [official dump directory](https://download.geonames.org/export/dump/). Changes include selecting fields, resolving regions, adding aliases, deduplicating, sorting and omitting a duplicate record with a link. No endorsement implied. Distribute the attribution in credits.txt with the data.

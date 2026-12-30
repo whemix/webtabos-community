@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "weather",
+  "name": "Weather",
+  "version": "2.2.0",
+  "description": "Choose cities and explore a fictional three-day forecast.",
+  "entry": "index.html",
+  "icon": "star",
+  "category": "information",
+  "requiresNetwork": false
+}

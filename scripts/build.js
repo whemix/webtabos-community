@@ -34,6 +34,11 @@ function collect() {
     if(m.id!==folders[i]) throw Error(dir+'id must match directory');
     read(dir+'spec.md');
     for(const name of ['index.html','style.css','app.js']) files.set(dir+name,read(dir+name));
+    if(m.id==='weather'){
+      const geo=require('./catalogue.cjs').load();
+      for(const [name,body] of geo.files)files.set(name,body);
+      files.set(dir+'app.js',files.get(dir+'app.js').replace('"@CITIES@"',()=>JSON.stringify(geo.initial)));
+    }
     const html=files.get(dir+'index.html');
     if(!html.includes('href="../../index.html"')) throw Error(dir+'missing Home link');
     if(/\son\w+\s*=|<base\b|javascript:|https?:|\/\//i.test(html)) throw Error(dir+'unexpected HTML reference');

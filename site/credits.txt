@@ -1,4 +1,4 @@
-WebTabOS 2.0.1
+WebTabOS 2.2.0
 Copyright (c) 2026 WebTabOS contributors
 Source: https://github.com/whemix/webtabos-community
 Project: https://webtabos.com
@@ -440,3 +440,8 @@ public licenses.
 
 Creative Commons may be contacted at creativecommons.org.
 
+
+Geography © GeoNames contributors https://www.geonames.org/
+Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adapted cities5000 and administrative regions with selected aliases and
+search indexes. Weather examples are fictional. No endorsement implied.

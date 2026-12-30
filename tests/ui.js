@@ -40,8 +40,8 @@ async function exercise(engine,url,second) {
     if(!second){
       const prefix='**/registry.json';
       for(const [status,body,msg] of [[403,'','Access unavailable'],[503,'','unavailable'],[200,'{','Invalid'],
-        [200,'{"version":"old","apps":[]}','Version changed'],[200,'{"version":"2.0.1","apps":[]}','No apps'],
-        [200,'{"version":"2.0.1","apps":[{"entry":"../"}]}','Invalid']]){
+        [200,'{"version":"old","apps":[]}','Version changed'],[200,'{"version":"2.2.0","apps":[]}','No apps'],
+        [200,'{"version":"2.2.0","apps":[{"entry":"../"}]}','Invalid']]){
         await p.route(prefix,r=>r.fulfill({status,body}));await p.reload();await wait('#state',msg);
         assert.equal(await p.locator('.tile').count(),0);await p.unroute(prefix);
       }
