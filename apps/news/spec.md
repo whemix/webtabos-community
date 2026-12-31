@@ -51,3 +51,12 @@ migration from both formats. Older readers reject it without changing storage.
 
 Run npm test, including tests/news.cjs. Use generated photos and intercepted
 requests only. A publisher tap is a manual check, outside automated tests.
+
+## Saved cities
+
+Weather → Manage cities → Save cities updates the list. Wait for confirmation before Home.
+News reads the saved order on entry, Refresh cities, resume and reconnect. Offline it uses
+the last readable device copy. World and Business / Markets remain visible. Removing
+a city hides its group and keeps saved links and pictures for its return. An open
+editor can finish a link for later. Order and link edits stay on this device.
+The demo uses local cities only.

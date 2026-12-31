@@ -1,7 +1,7 @@
 (function(){
     'use strict';
     var initial="@CITIES@", defaults=['5128581','2643743','1819729','993800','3448439'],
-        key='webtabos.community.v2.cities', ids=defaults.slice(),draft,selected,replace=-1,
+        key=Directory.key, ids=defaults.slice(),draft,selected,replace=-1,
         names={},editing=false,generation=0,index,last={},recent=[],stopped=false,
         damaged=false,requests=[];
     function el(id){return document.getElementById(id);}
@@ -12,18 +12,7 @@
     function button(parent,label,fn){
         var n=node(parent,'button',label);n.onclick=fn;return n;
     }
-    function valid(list){
-        return Array.isArray(list)&&list.length>0&&list.length<=10&&list.every(function(id,i){
-            return typeof id==='string'&&/^[1-9][0-9]{0,8}$/.test(id)&&list.indexOf(id)===i;
-        });
-    }
-    function record(raw){
-        if(!raw||raw.length>512){throw Error();}
-        var o=JSON.parse(raw);
-        if(!o||o.version!==1||Object.keys(o).sort().join()!=='cities,version'||!valid(o.cities)){throw Error();}
-        return o.cities;
-    }
-    function encode(list){return JSON.stringify({version:1,cities:list});}
+    var valid=Directory.validCities, record=Directory.record, encode=Directory.encode;
     function cache(){
         if(damaged){message('Unreadable saved list preserved. Local changes are temporary.');return;}
         try{
@@ -121,7 +110,7 @@
         });
     }
     function applyNews(){
-        if(!pendingNews){return;}
+        if(!pendingNews){message('Cities saved for Weather and News.');return;}
         try{Directory.write(pendingNews);message('Cities and News links saved.');}
         catch(ignore){message('Cities saved but News was not replaced. Check storage and reload.');}
         pendingNews=null;
@@ -135,7 +124,7 @@
             if(i){button(p,'Up',function(){move(i-1);});}
             if(i+1<draft.length){button(p,'Down',function(){move(i+1);});}
             button(p,'Replace',function(){replace=i;order();message('Find a replacement for '+id);el('lookup').focus();}).setAttribute('aria-pressed',String(replace===i));
-            if(draft.length>1){button(p,'Remove',function(){draft.splice(i,1);replace=-1;order();});}
+            if(draft.length>1){button(p,'Remove',function(){draft.splice(i,1);replace=-1;order();message('Choose Save cities to update Weather and News.');});}
         });
         preview();
         el('backup').value=Directory.backup(draft,pendingNews);
@@ -184,7 +173,17 @@
     }catch(e){damaged=true;}
     Object.keys(initial).forEach(function(id){names[id]=initial[id];});
     el('scope').textContent='Sample forecasts · local settings only. No live updates.';
-    el('manage').onclick=function(){editor(!editing);};
+    // Home swaps the document in place and aborts pending requests.
+    function dirty(){return editing&&(pendingNews||String(draft)!==String(ids));}
+    document.querySelector('header a').addEventListener('click',function(event){
+        if(dirty()&&!window.confirm('Leave without saving city changes? News uses the last saved list.')){
+            event.preventDefault();event.stopImmediatePropagation();
+        }
+    },true);
+    el('manage').onclick=function(){
+        if(dirty()){message('Choose Save cities or Cancel before closing.');return;}
+        editor(!editing);
+    };
     el('find').onclick=search;
     el('lookup').onkeydown=function(e){if(e.keyCode===13){search();}};
     el('cancelCities').onclick=function(){editor(false);};

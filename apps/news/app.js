@@ -1,7 +1,7 @@
 (function(){
     'use strict';
     var countries="@COUNTRIES@", presets="@PRESETS@", names="@CITIES@", ids="@DEFAULTS@", current, rows, editing=false,
-        changing=-1, picture='', reading=false, cancel, stopped=false, requests=[], pending,
+        changing=-1, picture='', reading=false, cancel, stopped=false, requests=[], revision=0, abortRoster, defaults=ids.slice(),
         live=typeof familyRoster==='function';
     function el(id){return document.getElementById(id);}
     function node(parent,tag,text){
@@ -10,11 +10,6 @@
     function say(t){el('notice').textContent=t;}
     function button(parent,text,fn){
         var b=node(parent,'button',text);b.onclick=fn;return b;
-    }
-    function valid(list){
-        return Array.isArray(list)&&list.length>0&&list.length<=10&&list.every(function(id,i){
-            return typeof id==='string'&&/^[1-9][0-9]{0,8}$/.test(id)&&list.indexOf(id)===i;
-        });
     }
     function known(a,id){
         return Array.isArray(a)&&a[0]===id&&typeof a[1]==='string'&&typeof a[2]==='string'&&
@@ -54,6 +49,7 @@
         try{Directory.write(data);}catch(ignore){
             say('Not saved. Check storage, the 64 link or 8 picture limit, or reload after another edit.');return;
         }
+        if(el('reset').hidden){editing=false;current=ids[0];}
         form(-1);render();say('Saved on this device.');
     }
     function actions(box,item,i){
@@ -88,6 +84,12 @@
         el('edit').textContent=editing?'Done':'Manage links';
         el('edit').setAttribute('aria-expanded',String(editing));
         el('editor').hidden=!editing;
+        var detached=editing&&ids.indexOf(current)<0&&current!=='world'&&current!=='business';
+        el('reset').hidden=detached;
+        if(detached){
+            el('place').textContent='Editing '+name(current)+' · removed in Weather. Save for later or choose Done.';
+            return;
+        }
         if(!presets[current]&&!a){node(box,'p','City name unavailable. Refresh Weather online for local search.');}
         if(!presets[current]&&a){
             link(box,'Search DuckDuckGo Lite for local news','https://lite.duckduckgo.com/lite/?q='+
@@ -105,33 +107,76 @@
         });
         if(!box.firstChild){node(box,'p','No visible links. Manage links to add or show one.');}
     }
-    function load(list){
-        if(stopped){return;}
-        if(editing&&valid(list)){pending=list;return;}
-        if(valid(list)){
-            ids=ids.filter(function(id){return list.indexOf(id)>=0;});
-            list.forEach(function(id){if(ids.indexOf(id)<0){ids.push(id);}});
-            el('scope').textContent='Family cities from Weather · links on this device';
-        }else if(live){el('scope').textContent='Showing local cities. Open Weather online to refresh.';}
-        if(ids.indexOf(current)<0&&current!=='business'&&current!=='world'){current=ids[0];}
+    function show(list,notice,seq){
+        if(stopped||seq!==revision){return;}
+        ids=list;
+        el('scope').textContent=notice;
+        if(!editing&&ids.indexOf(current)<0&&current!=='business'&&current!=='world'){current=ids[0];}
         render();
         ids.forEach(function(id){
             if(names[id]||navigator.onLine===false){return;}
             var r=new XMLHttpRequest();requests.push(r);
             r.open('GET','../../geo/i'+(Number(id)%256)+'.json',true);r.timeout=10000;
             r.onload=function(){
-                try{
-                    if(stopped||r.status!==200||r.responseText.length>32768){return;}
-                    var a=JSON.parse(r.responseText)[id];
-                    if(known(a,id)){names[id]=a;render();}
-                }catch(ignore){}
+                if(stopped||seq!==revision||r.status!==200||r.responseText.length>32768){return;}
+                var a;
+                try{a=JSON.parse(r.responseText)[id];}catch(ignore){return;}
+                if(known(a,id)){names[id]=a;render();}
             };
             r.send();
         });
     }
+    function stopRequests(){
+        revision+=1;
+        if(abortRoster){abortRoster();abortRoster=null;}
+        requests.forEach(function(r){r.abort();});requests=[];
+    }
+    function refresh(){
+        if(stopped){return;}
+        stopRequests();network();
+        var seq=revision, stored, raw, local=ids.slice(), readable=false, offline=navigator.onLine===false;
+        try{
+            stored=localStorage.getItem(Directory.key);
+            local=stored===null?defaults.slice():Directory.record(stored);
+            readable=true;
+            raw=localStorage.getItem(Directory.key+'.cache');
+            if(raw&&raw.length<=32768){JSON.parse(raw).rows.forEach(function(a){
+                if(a&&local.indexOf(a[0])>=0&&known(a,a[0])&&!names[a[0]]){names[a[0]]=a;}
+            });}
+        }catch(ignore){say('City settings unavailable. Check Weather.');}
+        var label=readable&&stored!==null?'Saved cities on this device':'Local city list';
+        if(!live||offline){
+            show(local,(offline?'Offline · ':'')+label+(live?' · family changes pending':' · links on this device'),seq);
+            return;
+        }
+        // An in-flight family read must never undo a newer save made in Weather.
+        show(local,label+' · checking family cities…',seq);
+        abortRoster=familyRoster(function(members){
+            if(stopped||seq!==revision){return;}
+            abortRoster=null;
+            if(!Directory.validCities(members)){
+                el('scope').textContent=label+' · family refresh unavailable. Try again online.';
+                return;
+            }
+            var next=Directory.ordered(local,members),notice='Family cities from Weather · links on this device';
+            if(readable){
+                try{
+                    if(localStorage.getItem(Directory.key)!==stored){refresh();return;}
+                    if(String(next)!==String(local)){localStorage.setItem(Directory.key,Directory.encode(next));}
+                }catch(ignore){notice='Family cities · could not save an offline copy';}
+            }
+            show(next,notice,seq);
+        });
+    }
+    function resume(event){
+        if(event.type==='pageshow'&&!event.persisted){return;}
+        if(event.type==='storage'&&event.key!==null&&event.key!==Directory.key){return;}
+        if(!document.hidden){refresh();}
+    }
+    el('refreshCities').onclick=refresh;
     el('edit').onclick=function(){
-        editing=!editing;form(-1);say('');
-        if(!editing&&pending){load(pending);pending=null;}else{render();}
+        if(el('reset').hidden){current=ids[0];}
+        editing=!editing;form(-1);say('');render();
     };
     el('cancel').onclick=function(){form(-1);say('');};
     el('reset').onclick=function(){
@@ -156,21 +201,15 @@
         if(!Directory.valid(item)){say('Enter a plain name and a secure HTTPS domain with a simple path.');return;}
         next[changing<0?rows.length:changing]=item;save(next);
     };
-    el('scope').textContent='Weather cities and links on this device';
-    try{
-        var stored=JSON.parse(localStorage.getItem(Directory.key)),raw=localStorage.getItem(Directory.key+'.cache');
-        if(stored&&stored.version===1&&valid(stored.cities)){ids=stored.cities;}
-        if(raw&&raw.length<=32768){JSON.parse(raw).rows.forEach(function(a){
-            if(a&&ids.indexOf(a[0])>=0&&known(a,a[0])&&!names[a[0]]){names[a[0]]=a;}
-        });}
-    }catch(ignore){say('City settings unavailable. Check Weather.');}
     if(Directory.blocked){el('edit').disabled=true;say('Saved links unavailable. Existing data preserved.');}
-    window.addEventListener('offline',network,false);window.addEventListener('online',network,false);
+    var events=['offline','online','pageshow','storage'];
+    events.forEach(function(type){window.addEventListener(type,resume,false);});
+    document.addEventListener('visibilitychange',resume,false);
     window.addEventListener('webtabexit',function(){
         stopped=true;if(cancel){cancel();}
-        requests.forEach(function(abortable){abortable.abort();});
-        window.removeEventListener('offline',network,false);window.removeEventListener('online',network,false);
+        stopRequests();
+        events.forEach(function(type){window.removeEventListener(type,resume,false);});
+        document.removeEventListener('visibilitychange',resume,false);
     },false);
-    network();load(null);
-    if(live&&navigator.onLine!==false){requests.push({abort:familyRoster(load)});}
+    refresh();
 }());

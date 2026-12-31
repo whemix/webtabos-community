@@ -2,6 +2,23 @@
 var Directory = (function () {
     'use strict';
     var key='@CITYKEY@', storage=key+'.directory', prior, groups={}, blocked=false;
+    function valid(list){
+        return Array.isArray(list)&&list.length>0&&list.length<=10&&list.every(function(id,i){
+            return typeof id==='string'&&/^[1-9][0-9]{0,8}$/.test(id)&&list.indexOf(id)===i;
+        });
+    }
+    function record(raw){
+        if(!raw||raw.length>512){throw Error();}
+        var o=JSON.parse(raw);
+        if(!o||o.version!==1||Object.keys(o).sort().join()!=='cities,version'||!valid(o.cities)){throw Error();}
+        return o.cities;
+    }
+    function encode(list){return JSON.stringify({version:1,cities:list});}
+    function ordered(local,members){
+        var keep=local.filter(function(id){return members.indexOf(id)>=0;});
+        members.forEach(function(id){if(keep.indexOf(id)<0){keep.push(id);}});
+        return keep;
+    }
     function check(ok){if(!ok){throw Error('Invalid directory');}}
     function exact(value,keys){
         check(value && typeof value==='object' && !Array.isArray(value) && Object.keys(value).sort().join()===keys);
@@ -80,7 +97,7 @@ var Directory = (function () {
             groups=validate(saved.groups,true);
         }
     }catch(ignore){blocked=true;}
-    return {key:key,blocked:blocked,unchanged:unchanged,parse:parse,backup:exportList,write:write,
+    return {key:key,validCities:valid,record:record,encode:encode,ordered:ordered,blocked:blocked,unchanged:unchanged,parse:parse,backup:exportList,write:write,
         read:function(id){return id?copy(groups[id]||null):copy(groups);},valid:function(item){
             try{validate({world:[item]},true);return true;}catch(ignore){return false;}
         }};
