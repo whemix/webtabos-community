@@ -1,6 +1,11 @@
 # WebTabOS 2.2.2 · Community edition
 
-## News links · 2.2.2 review
+## News links · 2.2.2
+
+The v2.2.2 release passed a physical iPad 2 check on 31 December 2026.
+In the demo, adding Cebu City showed Philippine national links to Philstar
+and GMA alongside local DuckDuckGo Lite search. Individual publisher pages
+remain unverified on legacy Safari.
 
 Choose cities in **Weather → Manage cities**, then open **News** from Home.
 Select a city, World or Business / Markets. **Manage links** lets you rename

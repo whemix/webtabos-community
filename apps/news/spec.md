@@ -1,4 +1,4 @@
-# News links · 2.2.2 review candidate
+# News links · 2.2.2
 
 This directory supersedes the earlier headline reader. Its entry point is Home → News.
 No feed, embedded publisher page, preview, proxy, background poll or headline cache
