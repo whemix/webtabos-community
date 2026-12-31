@@ -1,12 +1,14 @@
-# WebTabOS 2.2.1 · Community edition
+# WebTabOS 2.2.2 · Community edition
 
-## News links · 2.2.1 review
+## News links · 2.2.2 review
 
 Choose cities in **Weather → Manage cities**, then open **News** from Home.
 Select a city, World or Business / Markets. **Manage links** lets you rename
 a publisher, replace its address, add a picture, change its position or hide
 it. Select **Done** to read. Use Safari Back after visiting a publisher.
-Cities without presets offer a DuckDuckGo Lite search when tapped.
+Beyond the seven city presets, DuckDuckGo Lite searches for the city on tap.
+Where available, country-wide publishers appear separately. Saved groups
+keep their own links. Restore a group only if you want to discard its edits.
 
 In Weather, copy the Local backup text before changing devices. It includes
 city order and edited links, even hidden ones. Keep it private. Paste it,

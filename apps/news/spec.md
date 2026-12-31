@@ -1,4 +1,4 @@
-# News links · 2.2.1 review candidate
+# News links · 2.2.2 review candidate
 
 This directory supersedes the earlier headline reader. Its entry point is Home → News.
 No feed, embedded publisher page, preview, proxy, background poll or headline cache
@@ -17,6 +17,10 @@ loaded page offline, but launching an app or opening a publisher needs a connect
    Markets are always present. These are bookmarks only. For Jakarta and other
    cities without presets, show an explicit DuckDuckGo Lite link. Encode city
    name, country and the word news, with the country code as a fallback.
+   For other cities, use the GeoNames country code to offer national links
+   alongside search. Check Cebu City (Philippines), Manchester (UK), Jakarta
+   (Indonesia) and Tokyo (search only). A city preset or saved group, including
+   an empty group, takes precedence over country defaults. Keep groups independent.
 3. Manage links on this device. Add, edit, move, hide, show or remove a row.
    A changed group retains its own ordered copy. Restore this group removes
    overrides only for that group after confirmation. Unselected cities retain

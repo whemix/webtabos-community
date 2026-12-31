@@ -62,6 +62,37 @@ async function run(engine,url){
   await tap('#saveCities');await home();await open('news');
   const search=await p.locator('#links a').first().getAttribute('href');
   assert.match(decodeURIComponent(search),/^https:\/\/lite.duckduckgo.com\/lite\/\?q=Jakarta Indonesia news$/);
+  assert.match(await p.textContent('#links'),/National · ANTARA/);
+  await home();await open('weather');await tap('#manage');
+  for(const [query,match] of [['Cebu','Cebu City'],['Manchester','England'],['Tokyo','Tokyo'],['Manila','Manila']]){
+   await p.fill('#lookup',query);await tap('#find');
+   await p.locator('#matches button').filter({hasText:match}).first().tap();
+  }
+  await tap('#saveCities');await home();await open('news');
+  const city=name=>tap('#groups button:text-is("'+name+'")');
+  const destinations=()=>p.locator('#links a').evaluateAll(nodes=>nodes.map(a=>a.href));
+  await city('Manila');const philippine=await destinations();
+  assert.equal(philippine.length,2);assert.doesNotMatch(await p.textContent('#links'),/National/);
+  await city('Manchester');assert.equal((await destinations())[1],'https://news.sky.com/uk');
+  await city('Tokyo');assert.equal((await destinations()).length,1);
+  assert.match(decodeURIComponent((await destinations())[0]),/Tokyo Japan news$/);
+  await city('Cebu City');const cebu=await destinations();
+  assert.deepEqual(cebu.slice(1),philippine);
+  assert.match(decodeURIComponent(cebu[0]),/Cebu City Philippines news$/);
+  await tap('#edit');await tap('[aria-label="Edit · National · Philstar"]');
+  await p.fill('#label','My paper');await tap('#apply');
+  await tap('[aria-label="Hide · My paper"]');await tap('[aria-label="Remove · National · GMA"]');
+  await tap('#edit');assert.deepEqual(await destinations(),[cebu[0]]);
+  await city('Manila');assert.deepEqual(await destinations(),philippine);
+  await home();await open('weather');await tap('#manage');
+  const edited=JSON.parse(await p.inputValue('#backup'));
+  assert.deepEqual(edited.news['1717512'],[{label:'My paper',url:philippine[0],hidden:true}]);
+  await tap('#cancelCities');await home();await open('news');await city('Cebu City');
+  await tap('#edit');await tap('#reset');await tap('#edit');assert.deepEqual(await destinations(),cebu);
+  await home();await open('weather');await tap('#manage');await load(edited);
+  await p.locator('#importNote').filter({hasText:'replaces'}).waitFor();
+  await tap('#saveCities');await home();await open('news');await city('Cebu City');
+  assert.deepEqual(await destinations(),[cebu[0]]);
   await world();await p.waitForSelector('#links img');await tap('#edit');await tap('button[aria-label="Remove · Paired"]');
   await home();await open('weather');await tap('#manage');await load(backup);
   await p.waitForFunction(()=>document.querySelector('#importNote').textContent.includes('replaces'));

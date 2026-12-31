@@ -18,7 +18,7 @@ Use the exact package sources and integrity values in package-lock.json. Retain 
 ## News directory
 
 Publisher names identify external destinations. The reviewed list is in
-[the preset file](apps/news/presets.json). No logos, articles, photographs
+[the preset file](apps/news/presets.json) and [the national map](apps/news/app.js). No logos, articles, photographs
 or headlines are supplied by those sites to the app. The DuckDuckGo Lite
 search link opens only on selection. Some Straits Times and Folha stories
 may require payment. Site availability and legacy Safari support vary.
@@ -27,3 +27,8 @@ No publisher account or API key is needed to use the directory.
 Country labels in apps/news/countries.json were generated with Node 24
 Intl.DisplayNames in English for country codes in the existing GeoNames
 catalogue. No locale library is loaded on the tablet.
+
+National defaults reuse Singapore, Philippine, Hong Kong and South African
+publisher pages. Sky News UK, NPR Text, Agência Brasil and ANTARA English
+cover the UK, US, Brazil and Indonesia respectively. These external sites
+control their content and may also cover international news.

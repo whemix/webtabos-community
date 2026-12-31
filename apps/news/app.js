@@ -3,6 +3,14 @@
     var countries="@COUNTRIES@", presets="@PRESETS@", names="@CITIES@", ids="@DEFAULTS@", current, rows, editing=false,
         changing=-1, picture='', reading=false, cancel, stopped=false, requests=[], revision=0, abortRoster, defaults=ids.slice(),
         live=typeof familyRoster==='function';
+    // Reuse only country-wide destinations. Never copy another city's edits.
+    var national={
+        SG:presets['1880252'],PH:presets['1701668'],HK:presets['1819729'],ZA:presets['993800'],
+        GB:[['Sky News UK','https://news.sky.com/uk']],
+        US:[['NPR Text','https://text.npr.org/']],
+        BR:[['Agência Brasil','https://agenciabrasil.ebc.com.br/']],
+        ID:[['ANTARA','https://en.antaranews.com/']]
+    };
     function el(id){return document.getElementById(id);}
     function node(parent,tag,text){
         var n=document.createElement(tag);n.textContent=text;parent.appendChild(n);return n;
@@ -95,8 +103,9 @@
             link(box,'Search DuckDuckGo Lite for local news','https://lite.duckduckgo.com/lite/?q='+
                 encodeURIComponent(a[1]+' '+(countries[a[2]]||a[2])+' news'),'');
         }
-        rows=Directory.read(current)||(presets[current]||[]).map(function(pair){
-            return {label:pair[0],url:pair[1],picture:'',hidden:false};
+        var country=a&&/^[A-Z]{2}$/.test(a[2])&&national[a[2]];
+        rows=Directory.read(current)||(presets[current]||country||[]).map(function(pair){
+            return {label:(presets[current]?'':'National · ')+pair[0],url:pair[1],picture:'',hidden:false};
         });
         rows.forEach(function(item,i){
             if(item.hidden&&!editing){return;}
