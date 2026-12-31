@@ -34,7 +34,7 @@ async function test(engine,url) {
     }
     await p.clock.setFixedTime(new Date(start));
     await p.goto(url);
-    await wait('#release','2.2.0');
+    await wait('#release','2.2.1');
     for(const [width,height] of [[768,1024],[1024,768]]){
       await p.setViewportSize({width,height});await p.waitForSelector('.tile');await fits();
       await open('clock');await wait('#time','09:32');await p.tap('#format');await p.reload();

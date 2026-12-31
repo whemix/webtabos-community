@@ -6,7 +6,7 @@
     var tips = {
         calendar: 'Tap the time on Home to open Calendar. Choose 12 or 24 hours and a colour for both screens.',
         puzzles: 'In Mini Sudoku, look for a row with just one space. Which of the six numbers is missing?',
-        photos: 'Open Coastlines online. Play the illustrated scenes offline while the page stays open. This edition has no photo picker.'
+        photos: 'Open Coastlines online. Play the illustrated scenes offline while the page stays open. Coastlines has no photo picker.'
     };
     function controls() {
         var blocked = !enabled || pending || !left, i;

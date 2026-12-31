@@ -14,3 +14,16 @@ Use the exact package sources and integrity values in package-lock.json. Retain 
 ## City catalogue
 
 [GeoNames](https://www.geonames.org/) contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 2026-12-29 snapshot uses cities5000.zip and admin1CodesASCII.txt from the [official dump directory](https://download.geonames.org/export/dump/). Changes include selecting fields, resolving regions, adding aliases, deduplicating, sorting and omitting a duplicate record with a link. No endorsement implied. Distribute the attribution in credits.txt with the data.
+
+## News directory
+
+Publisher names identify external destinations. The reviewed list is in
+[the preset file](apps/news/presets.json). No logos, articles, photographs
+or headlines are supplied by those sites to the app. The DuckDuckGo Lite
+search link opens only on selection. Some Straits Times and Folha stories
+may require payment. Site availability and legacy Safari support vary.
+No publisher account or API key is needed to use the directory.
+
+Country labels in apps/news/countries.json were generated with Node 24
+Intl.DisplayNames in English for country codes in the existing GeoNames
+catalogue. No locale library is loaded on the tablet.

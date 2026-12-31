@@ -40,6 +40,21 @@ function collect() {
       files.set(dir+'app.js',files.get(dir+'app.js').replace('"@CITIES@"',()=>JSON.stringify(geo.initial)));
     }
     const html=files.get(dir+'index.html');
+    if(m.id==='news'||m.id==='weather'){
+      const js=dir+'app.js';
+      const key='webtabos.community.v2.cities';
+      const shared=read('platform/link-photo.js')+'\n'+read('platform/directory.js').replace('@CITYKEY@',key);
+      let code=files.get(js);
+      if(m.id==='news'){
+        const presets=JSON.parse(read('apps/news/presets.json'));
+        const defaults=['5128581','2643743','1819729','993800','3448439'];
+        code=code.replace('"@COUNTRIES@"',()=>JSON.stringify(JSON.parse(read('apps/news/countries.json'))))
+          .replace('"@PRESETS@"',()=>JSON.stringify(presets))
+          .replace('"@DEFAULTS@"',()=>JSON.stringify(defaults))
+          .replace('"@CITIES@"',()=>JSON.stringify(require('./catalogue.cjs').load().initial));
+      }
+      files.set(js,shared+'\n'+code);
+    }
     if(!html.includes('href="../../index.html"')) throw Error(dir+'missing Home link');
     if(/\son\w+\s*=|<base\b|javascript:|https?:|\/\//i.test(html)) throw Error(dir+'unexpected HTML reference');
   });

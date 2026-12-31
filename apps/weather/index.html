@@ -12,9 +12,9 @@
 <div id="order"></div>
 <label for="lookup">Find a city by name</label><input id="lookup" maxlength="80" placeholder="Try London">
 <button id="find">Search</button><div id="matches"></div>
-<button id="defaults">Restore defaults</button><button id="saveCities">Save cities</button>
+<button id="defaults">Restore defaults</button><button id="saveCities">Save cities</button><p id="importNote" role="status"></p><div id="previewNews"></div>
 <button id="cancelCities">Cancel</button>
-<h3>Local backup</h3><p>Copy this list of city IDs to keep your preferred order. Paste a backup and review before saving.</p>
-<textarea id="backup" aria-label="City backup" maxlength="512"></textarea>
+<h3>Local backup</h3><p>Copy cities and News links, including hidden links. Keep this text private. Pictures stay here. Load and review before saving.</p>
+<textarea id="backup" aria-label="City backup" maxlength="65536"></textarea>
 <button id="restore">Load backup</button>
 </section></section></main><script src="app.js"></script></body></html>

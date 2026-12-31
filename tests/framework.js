@@ -1,10 +1,18 @@
+require('./directory.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {collect,build}=require('../scripts/build');
 const fixture=require('./fixture');
 const files=collect();
 for(const [name,body] of files) {
   assert.equal(fs.readFileSync('dist/'+name,'utf8'),body);
-  if(name!=='credits.txt')assert.doesNotMatch(body,/PRIVATE KEY|https:\/\/|[\w.-]+@[\w.-]+|@BUILD@/);
+  let scanned=body;
+  if(name==='apps/news/app.js'){
+    for(const link of require('./news-urls.json')){
+      assert(scanned.includes(link),link);
+      scanned=scanned.replace(link,'');
+    }
+  }
+  if(name!=='credits.txt')assert.doesNotMatch(scanned,/PRIVATE KEY|https:\/\/|[\w.-]+@[\w.-]+|@BUILD@/);
   if(name.endsWith('.js')) require('acorn').parse(body,{ecmaVersion:5});
 }
 const bytes=[...files].filter(([k])=>!k.includes('/') && /\.(js|html|css)$/.test(k))

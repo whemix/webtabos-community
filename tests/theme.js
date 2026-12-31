@@ -48,7 +48,7 @@ async function run(engine,url){
         await p.setViewportSize({width:768,height:1024});
         await p.tap('a[href="../../index.html"]');await p.waitForSelector('.tile');await verify();
       }
-      console.log('PASS',engine,night?'dark':'light','Settings, nine tiles, rotate, reload, Home, text contrast and targets');
+      console.log('PASS',engine,night?'dark':'light','Settings, ten tiles, rotate, reload, Home, text contrast and targets');
     }
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}

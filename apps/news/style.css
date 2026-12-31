@@ -1,0 +1,13 @@
+#groups button,#links button,#links a,#editor button{max-width:100%;word-wrap:break-word}
+#groups [aria-pressed=true],#edit[aria-expanded=true]{background:#a74424;color:#fff}
+#links article{border-top:1px solid #77918a;padding:12px 0;word-wrap:break-word}
+#links a{display:block;background:white;color:#164f47;border-left:6px solid #268373;padding:14px 16px}
+.night #links a{background:#23474a;color:#fff;border-color:#e8bd74}
+#links small{display:block;font-size:16px}
+#links img{float:left;border-radius:8px;margin-right:12px}
+#links a:after{content:"";display:block;clear:both}
+#editor input{font:inherit;display:block;width:100%;padding:10px;min-height:50px;border:2px solid #77918a;border-radius:10px}
+#editor label{padding-left:0;margin:0}
+#editor{padding:12px 0}
+#editor [hidden],#editor[hidden]{display:none}
+#notice{font-weight:bold}

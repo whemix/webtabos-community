@@ -11,14 +11,14 @@ async function run(engine,url){
   await p.setViewportSize({width,height});
   const fit=async name=>{if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))errors.push([width,name]);};
   await p.goto(url);await p.waitForSelector('.tile');await fit('Home');
-  assert.equal(await p.locator('.tile').count(),9);
+  assert.equal(await p.locator('.tile').count(),10);
   await p.tap('#settings');await p.setChecked('#night',width>=800);await p.setChecked('#night',width<800);await p.tap('#done');
   await p.reload();await p.waitForSelector('.tile');
   assert.equal(await p.locator('body.night').count(),Number(width<800));
   const links=await p.locator('.tile').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
   for(const link of links){
    await p.tap('a[href="'+link+'"]');await p.waitForURL(url+link);await p.waitForLoadState('load');await fit(link);
-   assert.equal(await p.locator('input[type=file]').count(),0);
+   assert.equal(await p.locator('input[type=file]').count(),link.includes('/news/')?1:0);
    if(link.includes('sample-frame')){await p.tap('#next');await p.tap('#frame');await p.tap('#frame');}
    if(link.includes('local-guide')){
     assert(await p.isVisible('#enable'));const before=requests.length;

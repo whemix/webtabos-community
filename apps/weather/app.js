@@ -30,7 +30,8 @@
             var rows=ids.map(function(id){return names[id];});
             localStorage.setItem(key,encode(ids));
             localStorage.setItem(key+'.cache',JSON.stringify({rows:rows}));
-        }catch(e){message('Local storage unavailable. Keep a backup before leaving.');}
+            return true;
+        }catch(e){message('Local storage unavailable. Keep a backup before leaving.');return false;}
     }
     function request(path,done){
         var r=new XMLHttpRequest(),ended=false;
@@ -108,6 +109,23 @@
         }
         if(index){lookup(index);}else{request('geo/index.json',lookup);}
     }
+    var pendingNews=null;
+    function preview(){
+        var box=el('previewNews');
+        box.textContent='';
+        if(!pendingNews){return;}
+        Object.keys(pendingNews).forEach(function(id){
+            var group=pendingNews[id];
+            node(box,'b',(names[id]?title(names[id]):id)+(group.length?'':' · empty'));
+            group.forEach(function(x){node(box,'p',x.label+(x.hidden?' (hidden)':'')+' · '+x.url);});
+        });
+    }
+    function applyNews(){
+        if(!pendingNews){return;}
+        try{Directory.write(pendingNews);message('Cities and News links saved.');}
+        catch(ignore){message('Cities saved but News was not replaced. Check storage and reload.');}
+        pendingNews=null;
+    }
     function order(){
         var box=el('order');box.textContent='';
         draft.forEach(function(id,i){
@@ -119,10 +137,15 @@
             button(p,'Replace',function(){replace=i;order();message('Find a replacement for '+id);el('lookup').focus();}).setAttribute('aria-pressed',String(replace===i));
             if(draft.length>1){button(p,'Remove',function(){draft.splice(i,1);replace=-1;order();});}
         });
-        el('backup').value=encode(draft);
+        preview();
+        el('backup').value=Directory.backup(draft,pendingNews);
+        el('importNote').textContent=pendingNews?'Saving replaces local News links and pictures without matching addresses.':
+            (Directory.blocked?'News unavailable. City-only backup.':'');
+        el('saveCities').textContent=pendingNews?'Save cities and replace News':'Save cities';
     }
     function editor(open){
 
+        if(open){pendingNews=null;}
         editing=open;generation+=1;replace=-1;draft=ids.slice();
         el('manage').setAttribute('aria-expanded',String(open));
         el('cityEditor').hidden=!open;el('matches').textContent='';message('');
@@ -148,7 +171,7 @@
             var day=node(rows,'div','');node(day,'b',d[0]);node(day,'span',d[1]+' / '+d[2]+' °C · '+d[3]+'%');
         });
     }
-    function sync(next){ids=next;editor(false);cache();render();}
+    function sync(next){ids=next;editor(false);render();if(cache()){applyNews();}}
     try{
         var stored=localStorage.getItem(key),c=localStorage.getItem(key+'.cache');
         if(stored!==null){ids=record(stored);}
@@ -166,13 +189,21 @@
     el('lookup').onkeydown=function(e){if(e.keyCode===13){search();}};
     el('cancelCities').onclick=function(){editor(false);};
     el('defaults').onclick=function(){draft=defaults.slice();replace=-1;order();};
-    el('saveCities').onclick=function(){sync(draft.slice());};
+    el('saveCities').onclick=function(){
+        generation+=1;
+        if(pendingNews){
+            if(damaged||!Directory.unchanged()){message('Saved data unavailable or changed. Reload before restoring.');return;}
+            if(!window.confirm('Replace local News links with this backup and save cities?')){return;}
+        }
+        sync(draft.slice());
+    };
     el('restore').onclick=function(){
-        var list,seq=++generation;
-        try{list=record(el('backup').value);}catch(e){message('Invalid backup. Nothing changed.');return;}
+        var list,backup,seq=++generation;
+        pendingNews=null;preview();el('importNote').textContent='';el('saveCities').textContent='Save cities';
+        try{backup=Directory.parse(el('backup').value,valid);list=backup.cities;}catch(e){message('Invalid backup. Nothing changed.');return;}
         resolve(list,function(ok){
             if(seq!==generation){return;}
-            if(ok){draft=list;replace=-1;order();message('Review the restored list before saving.');}
+            if(ok){pendingNews=backup.news||null;draft=list;replace=-1;order();message('Review the restored list before saving.');}
             else{message('Unknown city or unavailable catalogue. Nothing changed.');}
         });
     };

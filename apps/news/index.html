@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>News · WebTabOS</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="style.css"></head>
+<body class="game"><main><header><a href="../../index.html">← Home</a><h1>News</h1></header>
+<p id="scope" role="status"></p>
+<nav aria-label="News groups" id="groups"></nav>
+<h2 id="place"></h2>
+<p id="network"></p>
+<div id="links"></div>
+<button id="edit" aria-expanded="false">Manage links</button>
+<section id="editor" hidden>
+<h3 id="heading">Add a link</h3>
+<label for="label">Name</label><input id="label" maxlength="48" autocomplete="off">
+<label for="address">HTTPS address without query or fragment</label><input type="url" id="address" maxlength="512" autocapitalize="off" autocomplete="off" spellcheck="false">
+<label for="picture">Optional JPEG or PNG · stays here</label><input id="picture" type="file" accept="image/jpeg,image/png">
+<button id="clearPicture" hidden>Clear picture</button>
+<button id="apply">Save link</button><button id="cancel">Cancel</button>
+<button id="reset">Restore this group</button>
+</section>
+<p id="notice" role="status"></p>
+<p>Change cities or copy a backup in Weather → Manage cities. Links stay in this browser. Pictures are excluded from backups.</p>
+<p class="credit">City names adapted from GeoNames · CC BY 4.0</p>
+</main><script src="app.js"></script></body></html>

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "news",
+  "name": "News",
+  "version": "2.2.1",
+  "description": "Local papers, world news and business links.",
+  "entry": "index.html",
+  "icon": "book",
+  "category": "information",
+  "requiresNetwork": false
+}
