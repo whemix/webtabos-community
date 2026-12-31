@@ -1,0 +1,28 @@
+name: Browser review
+on:
+  push:
+    branches: [test/v2.2.1-browsers]
+permissions:
+  contents: read
+jobs:
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD^)" = 620db56a926e2334f3c13eb5c29a24770ad376ed
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/browser-review.yml
+          git checkout --detach HEAD^
+          git log -1 --format='%H %T'
+          test "$(git rev-parse HEAD^{tree})" = 503c478c46777b5b80079abeb76076eca936f3ef
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium webkit
+      - run: npm test
